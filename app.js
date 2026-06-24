@@ -254,76 +254,78 @@ document.addEventListener('DOMContentLoaded', () => {
     return regex.test(email);
   }
 
-  contactForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    let isValid = true;
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      let isValid = true;
 
-    // Reset styles
-    resetValidation(nameField, nameError);
-    resetValidation(emailField, emailError);
-    resetValidation(subjectField, subjectError);
-    resetValidation(messageField, messageError);
+      // Reset styles
+      resetValidation(nameField, nameError);
+      resetValidation(emailField, emailError);
+      resetValidation(subjectField, subjectError);
+      resetValidation(messageField, messageError);
 
-    // Validate Name
-    if (nameField.value.trim() === '') {
-      markInvalid(nameField, nameError);
-      isValid = false;
-    }
+      // Validate Name
+      if (nameField.value.trim() === '') {
+        markInvalid(nameField, nameError);
+        isValid = false;
+      }
 
-    // Validate Email
-    if (emailField.value.trim() === '') {
-      markInvalid(emailField, emailError);
-      isValid = false;
-    } else if (!validateEmail(emailField.value.trim())) {
-      markInvalid(emailField, emailError);
-      isValid = false;
-    }
+      // Validate Email
+      if (emailField.value.trim() === '') {
+        markInvalid(emailField, emailError);
+        isValid = false;
+      } else if (!validateEmail(emailField.value.trim())) {
+        markInvalid(emailField, emailError);
+        isValid = false;
+      }
 
-    // Validate Subject
-    if (subjectField.value.trim() === '') {
-      markInvalid(subjectField, subjectError);
-      isValid = false;
-    }
+      // Validate Subject
+      if (subjectField.value.trim() === '') {
+        markInvalid(subjectField, subjectError);
+        isValid = false;
+      }
 
-    // Validate Message
-    if (messageField.value.trim() === '') {
-      markInvalid(messageField, messageError);
-      isValid = false;
-    }
+      // Validate Message
+      if (messageField.value.trim() === '') {
+        markInvalid(messageField, messageError);
+        isValid = false;
+      }
 
-    if (isValid) {
-      const submitBtn = document.getElementById('btn-submit');
-      const submitText = submitBtn.querySelector('span');
-      const submitIcon = submitBtn.querySelector('i');
+      if (isValid) {
+        const submitBtn = document.getElementById('btn-submit');
+        const submitText = submitBtn.querySelector('span');
+        const submitIcon = submitBtn.querySelector('i');
 
-      // Change button state to sending
-      submitBtn.disabled = true;
-      submitText.textContent = 'Sending...';
-      submitIcon.className = 'fa-solid fa-spinner fa-spin';
+        // Change button state to sending
+        submitBtn.disabled = true;
+        submitText.textContent = 'Sending...';
+        submitIcon.className = 'fa-solid fa-spinner fa-spin';
 
-      setTimeout(() => {
-        // Show Success Toast
-        toast.classList.remove('hidden');
-        toast.classList.add('flex');
-        
-        // Reset Form Fields
-        contactForm.reset();
-
-        // Restore button state
-        submitBtn.disabled = false;
-        submitText.textContent = 'Transmit Data';
-        submitIcon.className = 'fa-solid fa-paper-plane';
-
-        // Hide Toast after 4 seconds
         setTimeout(() => {
-          toast.classList.add('hidden');
-          toast.classList.remove('flex');
-        }, 4000);
+          // Show Success Toast
+          toast.classList.remove('hidden');
+          toast.classList.add('flex');
+          
+          // Reset Form Fields
+          contactForm.reset();
 
-      }, 1500);
-    }
-  });
+          // Restore button state
+          submitBtn.disabled = false;
+          submitText.textContent = 'Transmit Data';
+          submitIcon.className = 'fa-solid fa-paper-plane';
+
+          // Hide Toast after 4 seconds
+          setTimeout(() => {
+            toast.classList.add('hidden');
+            toast.classList.remove('flex');
+          }, 4000);
+
+        }, 1500);
+      }
+    });
+  }
 
   // Clear validation styling when user begins typing
   const fields = [
@@ -334,9 +336,11 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   fields.forEach(field => {
-    field.input.addEventListener('input', () => {
-      resetValidation(field.input, field.error);
-    });
+    if (field.input) {
+      field.input.addEventListener('input', () => {
+        resetValidation(field.input, field.error);
+      });
+    }
   });
 
   // ==========================================================================
